@@ -1,0 +1,9 @@
+bin/
+*.o
+*.gch
+*.pch
+*.swp
+*.swo
+Day1/Day_1
+Day5/day5
+Day8/main

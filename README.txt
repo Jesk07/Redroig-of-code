@@ -56,3 +56,8 @@ Hemos elegido este porque nos parece interesante combinar las cadenas de caracte
 Por otro lado, hemos podido reutilizar nuestra implementación de los nodos binarios, adaptándola a un problema en el que los 
 nodos almacenan cadenas de caracteres en lugar de números.
 
+DECLARACIÓN DE LA IA:
+
+Se han usado herramientas de IA (claude y gemini) con el fin de entender y aprender sobre los problemas propuestos además de ayudarnos a elegir entre las diferentes opciones y métodos de resolución. En general nuestro uso se ha basado en explicarle nuestra idea a la IA, comentar sobre posibles optimizaciones y corregir pequeños matices de código. Se pueden ver todas las conversaciones en el fichero prompts.md.
+Consideramos que el uso que le hemos dado a la IA ha sido adecuado para hacer este trabajo ya que hemos sido capaces de resolver problemas de mayor dificultad con gratitud.
+

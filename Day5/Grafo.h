@@ -1,0 +1,137 @@
+#ifndef GRAFO_H
+#define GRAFO_H
+
+#include <fstream>
+#include <string>
+#include <vector>
+#include <stdexcept>
+#include "Nodo.h"
+#include "BSTree.h"
+
+using namespace std;
+
+class Grafo {
+
+    private:
+
+	Nodo* root ;
+	BSTree<long long>* vistos;
+	vector<string> botones;
+	long long suma;
+
+	long long pulsar(long long valor, string boton){
+		if(boton == "bksp"){
+
+			return valor / 10;
+		}
+		if(boton == "oct"){
+			long long resultado = 0;
+
+			long long cifra = 1;
+			while(valor > 0){
+				resultado = resultado + (valor % 8) * cifra;
+				cifra = cifra * 10;
+				valor = valor / 8;
+			}
+			 return resultado;
+		}
+		if(boton[0] =='*'){
+			return valor * stoll(boton.substr(1));
+		}
+		if(boton[0] =='/'){
+			return valor / stoll(boton.substr(1));
+		}
+		if(boton.find("->") != string::npos){
+			string s = to_string(valor);
+    	for(int i = 0; i < (int)s.size(); i++){
+				if(s[i] == boton[0]){
+					s[i] = boton[3];
+				}
+			}
+			return stoll(s);
+		}
+		if(valor == 0){
+			return stoll(boton);
+		}
+		return stoll(to_string(valor) + boton);
+	}
+
+	void construir(Nodo* n){
+		for(int i = 0; i < (int)this->botones.size(); i++){
+			long long nuevo = pulsar(n->elem, this->botones[i]);
+			if(nuevo > 9999){
+				continue;
+			}
+			try{
+				this->vistos->insert(nuevo);
+			}catch(runtime_error &e){
+
+				continue;
+			}
+			this->suma = this->suma + nuevo;
+			Nodo* hijo = new Nodo(nuevo);
+
+			n->next.push_back(hijo);
+			construir(hijo);
+		}
+	}
+
+	void delete_cascade(Nodo* n){
+		if(n != nullptr){
+
+			for(int i = 0; i < (int)n->next.size(); i++){
+				delete_cascade(n->next[i]);
+			}
+			delete n;
+		}
+	}
+
+    public:
+	Grafo(){
+		this->root =nullptr;
+
+		this->vistos = new BSTree<long long>();
+
+		this->suma =0;
+	}
+
+	~Grafo(){
+		delete_cascade(this->root);
+		delete this->vistos;
+	}
+
+	void leer_fichero(const string& filename){
+		ifstream file(filename, ios::in);
+		if(!file.is_open()){
+			throw runtime_error("Error opening file");
+		}
+		string boton;
+
+		 while(file >> boton){
+			if(boton.size() >= 2 && boton[0] == '[' && boton[boton.size() - 1] == ']'){
+				boton = boton.substr(1, boton.size() - 2);
+			}
+			this->botones.push_back(boton);
+		}
+		if(this->botones.size() == 0){
+			throw runtime_error("No hay botones en el fichero");
+		}
+
+		this->root = new Nodo(0);
+
+		this->vistos->insert(0);
+		construir(this->root);
+	}
+
+	int size(){
+
+		return this->vistos->size();
+	}
+
+	long long resultado(){
+
+		return this->suma;
+	}
+};
+
+#endif

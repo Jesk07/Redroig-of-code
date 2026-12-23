@@ -4,5 +4,3 @@ bin/Day_1: Day_1.cpp Contador.h HashTable.h Dict.h TableEntry.h ListLinked.h Lis
 
 clean:
 	rm -rf *.o *.gch *.pch bin
-
-

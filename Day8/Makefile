@@ -4,5 +4,3 @@ bin/Day_8: day8.cpp Arbol.h BSNode.h
 
 clean:
 	rm -rf *.o *.gch *.pch bin
-
-

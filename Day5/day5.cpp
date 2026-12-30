@@ -13,7 +13,8 @@ int main(void){
 		grafo.leer_fichero(filename);
 
 		cout << "Numeros distintos alcanzados: " << grafo.size() << endl;
-		cout << "La suma es: " << grafo.resultado() << endl;
+		cout << "La suma parte 1 es: " << grafo.resultado_parte1() << endl;
+		cout << "La suma parte 2 es: " << grafo.resultado_parte2() << endl;
 	}catch(const exception& e){
 
 		cerr << "Error: " << e.what() << endl;

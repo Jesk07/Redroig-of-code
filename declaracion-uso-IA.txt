@@ -1,0 +1,30 @@
+Grupo: 13 (RedroigHangzhou) / Integrantes: [Josep Jesús Ferrer Bertó, Daniel Benito Martínez, Marina Benito Sanchís]
+
+¿SE HA UTILIZADO IA EN ESTA ENTREGA?
+[ ] NO se ha utilizado ninguna herramienta de IA.
+[X] SÍ se ha utilizado asistencia por IA.
+
+EN CASO AFIRMATIVO:
+- Herramienta(s) usada(s): Claude (Anthropic) y Gemini(Google)
+
+- Uso principal:
+  Day 1:
+  · La idea de resolverlo como un recuento de frecuencias con una tabla hash
+    fue nuestra. Usamos la IA para resolver dudas sobre el tamaño de la tabla y sobretodo la eficiencia de la tabla.
+  · Tras la pre-corrección del profesor, se nos dijo que la estructura aunque funcionaba no era como lo habíamos hecho en prácticas así que creamos una carpeta day_1 
+    donde pusimos los difrentes archivo usados en prácticas y creamos un archivo nuevo contador.h y en vez de ponerlo todo en el cpp , el cpp ahora solo lee el fichero y 
+    llama aa dos funciones de mas o menos frecuencia.
+  · Ahora cargamos los datos en la tabla directamente sin vector de por medio y hemos cambiado la funcion hash para q sea mas eficiente.
+  · La IA nos ayudó a crear el archivo .gitignore y algunas dudas para que el makefile ejecutara directamente sin ponerlo nosotros despues en terminal ( como usaba algo llamado PHONY después de run , 
+    comando que no conociamos ni hemos dado en clase y run no nos funcionaba, hemos dejado el makefile de siempre que se nos ha enseñado en practicas)
+  . Finalmente, como teníamos archivos sueltos en nuestro repositorio y no sabíamos como sustituir esos archivos por la nueva estructura de carpetas, acudimos a la IA para que nos ayudara con el comando
+    para hacer el nuevo commit.
+  Day 5:
+  . Para el Day 5 mantuvimos la estructura de prácticas (BSNode.h, BSTree.h, Nodo.h, Grafo.h, day5.cpp y Makefile), con comprobaciones de entrada, bloqueo de copia/asignación y un BSTree para duplicados. Como compartir un 		 solo control en el DFS alteraba la Parte 1, separamos un recorrido BFS hasta 3 pulsaciones (vistos_p1 y suma_parte1) del DFS de la Parte 2, liberando ambos en el destructor. Usamos la IA para detectar ese cruce, aplicar los cambios puntuales y revisar la memoria.
+  Day 8:
+  . Para el Day 8 mantuvimos la estructura de prácticas (BSNode.h, Arbol.h, day8.cpp y Makefile), construyendo la cadena paso a paso hasta cubrir el rango pedido y validando la entrada (semilla, inicio, longitud y saltos de línea). Añadimos el bloqueo de copia/asignación, la limpieza completa en el destructor y comprobaciones de rango en construir() para evitar excepciones. Usamos la IA para pulir esos detalles de seguridad y revisar la entrega.
+  
+  Declaración
+[X] Confirmamos que el código compila sin errores y hemos leído y respetamos
+    las condiciones del Advent of Code que se encuentran en
+    https://adventofcode.com/2026/about 

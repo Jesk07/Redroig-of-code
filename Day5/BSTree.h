@@ -62,7 +62,7 @@ BSNode<T>* insert(BSNode<T>* n,T e){
         nelem++;
 }else if(n->elem == e){
     throw runtime_error("Elemento duplicado");
-    return n;
+    
 }else if (n->elem < e) {
     n->right = insert(n->right,e);
 }else{

@@ -118,15 +118,36 @@ class HashTable: public Dict<V> {
 		return n;
 	}
 
-	vector<TableEntry<V>> getEntries(){
-		vector<TableEntry<V>> res;
-		for(int i = 0; i < max; i++){
-			for(int j = 0; j < table[i].size(); j++){
-				res.push_back(table[i].get(j));
-			}
-		}
-		return res;
+	void increment(const string& key, V delta = 1) {
+    int indice = h(key);
+    ListLinked<TableEntry<V>>& cubeta = table[indice];
+
+    // Si mantienes un puntero/iterador interno o un método updateValue en ListLinked,
+    // evitas recorrer con get(i) desde el principio.
+    for (int i = 0; i <cubeta.size(); i++) {
+        TableEntry<V> entrada = cubeta.get(i);
+        if (entrada.key == key) {
+            cubeta.remove(i);
+            cubeta.prepend(TableEntry<V>(key, entrada.value + delta));
+            return;
+        }
+    }
+    cubeta.prepend(TableEntry<V>(key, delta));
+    n++;
 	}
+
+	vector<TableEntry<V>> getEntries() const {
+    vector<TableEntry<V>> res;
+    res.reserve(n);
+    for (int i = 0; i< max; ++i) {
+        const ListLinked<TableEntry<V>>& cubeta = table[i];
+        for (int j = 0; j < cubeta.size(); ++j) {
+            res.push_back(cubeta.get(j));
+        }
+    }
+    return res;
+	}
+
 };
 
 #endif

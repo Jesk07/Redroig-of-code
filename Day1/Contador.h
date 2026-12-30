@@ -1,10 +1,5 @@
 //hemos adaptado la versión de antes y hemos construído una clase Contador para facilitar la funcionalidad de contar los números y calcular el resultado mayor y menor.Utiliza una tabla hash para almacenar los números y sus contadores, y proporciona métodos para poder  ordenar los números por la cantidad de veces que aaparecen y calcular el producto de los tres números más frecuentes y menos frecuentes.
-/*
- * Trazabilidad IA / Verificación (Rúbrica Miguel):
- * - Base: clase Contador con tabla hash encadenada de prácticas.
- * - Apoyo IA: refactorización de caché de ordenación, control de copia y lectura de fichero.
- * - Verificación: comprobado con input_prueba_Day1.txt y input_Day1.txt.
- */
+
 #ifndef CONTADOR_H
 #define CONTADOR_H
 #include <algorithm>

@@ -121,9 +121,6 @@ class HashTable: public Dict<V> {
 	void increment(const string& key, V delta = 1) {
     int indice = h(key);
     ListLinked<TableEntry<V>>& cubeta = table[indice];
-
-    // Si mantienes un puntero/iterador interno o un método updateValue en ListLinked,
-    // evitas recorrer con get(i) desde el principio.
     for (int i = 0; i <cubeta.size(); i++) {
         TableEntry<V> entrada = cubeta.get(i);
         if (entrada.key == key) {
@@ -136,11 +133,11 @@ class HashTable: public Dict<V> {
     n++;
 	}
 
-	vector<TableEntry<V>> getEntries() const {
+	vector<TableEntry<V>> getEntries() {
     vector<TableEntry<V>> res;
     res.reserve(n);
     for (int i = 0; i< max; ++i) {
-        const ListLinked<TableEntry<V>>& cubeta = table[i];
+        ListLinked<TableEntry<V>>& cubeta = table[i];
         for (int j = 0; j < cubeta.size(); ++j) {
             res.push_back(cubeta.get(j));
         }

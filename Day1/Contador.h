@@ -53,23 +53,17 @@ public:
         throw runtime_error("Contador no se puede asignar");
     }
 
-    void leer_fichero(const string& filename) {
-      ifstream file(filename);
+   void leer_fichero(const string& filename) {
+        ifstream file(filename);
         if (!file.is_open()) {
-            throw runtime_error("Error al abrir el fichero");
+          throw runtime_error("Error al abrir el fichero");
         }
         string num;
         bool hubo_cambios = false;
         while (file >> num) {
-            int contador = 0;
-            try {
-                contador = hash->remove(num);
-            } catch (const runtime_error&) {
-                contador = 0;
-            }
-            hash->insert(num, contador + 1);
-            hubo_cambios = true;
-		}
+            hash->increment(num, 1);
+            hubo_cambios =true;
+        }
         if (hubo_cambios) {
             estan_ordenados =false;
         }

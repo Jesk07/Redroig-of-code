@@ -12,7 +12,7 @@ DIA 1 -> TABLAS HASH
 Para resolver el problema del día 1 hemos creado una clase Contador que facilita el conteo de los números y el cálculo de los resultados.
 
 Hemos utilizado una tabla hash para almacenar los números y la cantidad de veces que aparecen en el fichero de entrada. Para resolver las 
-colisiones de la tabla hash utilizamos listas enlazadas.
+colisiones de la tabla hash utilizamos encadenamiento mediante listas enlazadas.
 
 Una vez contadas las apariciones de cada número, almacenamos las entradas de la tabla en un vector y las ordenamos según su frecuencia. 
 En caso de empate, utilizamos el valor numérico de las claves como criterio de desempate.

@@ -1,6 +1,5 @@
 #ifndef GRAFO_H
 #define GRAFO_H
-
 #include <fstream>
 #include <string>
 #include <vector>
@@ -16,12 +15,14 @@ class Grafo {
 
 	Nodo* root ;
 	BSTree<long long>* vistos;
+	BSTree<long long>* vistos_p1;
 	vector<string> botones;
 	long long suma;
+	long long suma_parte1;
 
 long long pulsar(long long valor, string boton){
   if(boton.empty()){ throw runtime_error("Boton vacio"); }
-	if(boton == "bksp"){
+	if(boton =="bksp"){
 
 		return valor / 10;
 	}
@@ -37,12 +38,12 @@ long long pulsar(long long valor, string boton){
 		 return resultado;
 	}
 	if(boton[0] =='*'){
-		return valor * stoll(boton.substr(1));
+		return valor *stoll(boton.substr(1));
 	}
 	if(boton[0] =='/'){
-	long long divisor = stoll(boton.substr(1));
+	long long divisor =stoll(boton.substr(1));
 	if(divisor == 0){ throw runtime_error("Division por cero en boton"); }
-		return valor / divisor;
+		return valor /divisor;
 	}
 	if(boton.find("->") != string::npos){
 	if(boton.size() < 4){ throw runtime_error("Formato de reemplazo invalido"); }
@@ -58,6 +59,31 @@ long long pulsar(long long valor, string boton){
 		return stoll(boton);
 	}
 	return stoll(to_string(valor) + boton);
+}
+
+void construir_p1(Nodo* n, int profundidad){
+	if(profundidad >= 3){
+		return;
+	}
+	for(int i = 0; i < (int)this->botones.size(); i++){
+		long long nuevo = pulsar(n->elem, this->botones[i]);
+		if(nuevo < 0){
+			continue;
+		}
+		if(nuevo > 9999){
+			nuevo = n->elem;
+		}
+		try{
+			this->vistos_p1->insert(nuevo);
+			this->suma_parte1 = this->suma_parte1 + nuevo;
+		}catch(const runtime_error&){
+
+			continue;
+		}
+		Nodo* hijo = new Nodo(nuevo);
+		construir_p1(hijo, profundidad + 1);
+		delete_cascade(hijo);
+	}
 }
 
 void construir(Nodo* n){
@@ -95,8 +121,10 @@ void construir(Nodo* n){
 		this->root =nullptr;
 
 		this->vistos = new BSTree<long long>();
+		this->vistos_p1 = new BSTree<long long>();
 
 		this->suma =0;
+		this->suma_parte1 =0;
 	}
 	Grafo(const Grafo&){ 
 		throw runtime_error("Grafo no se puede copiar"); 
@@ -110,6 +138,8 @@ void construir(Nodo* n){
 	this->root =nullptr;
 	delete this->vistos;
 	this->vistos =nullptr;
+	delete this->vistos_p1;
+	this->vistos_p1 =nullptr;
 	}
 
 	void leer_fichero(const string& filename){
@@ -132,12 +162,24 @@ void construir(Nodo* n){
 	this->root = new Nodo(0);
 
 	this->vistos->insert(0);
+	this->vistos_p1->insert(0);
+	construir_p1(this->root, 0);
 	construir(this->root);
 }
 
 	int size(){
 
 		return this->vistos->size();
+	}
+
+	long long resultado_parte1(){
+
+		return this->suma_parte1;
+	}
+
+	long long resultado_parte2(){
+
+		return this->suma;
 	}
 
 	long long resultado(){

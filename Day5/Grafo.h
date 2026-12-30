@@ -6,6 +6,7 @@
 #include <stdexcept>
 #include "Nodo.h"
 #include "BSTree.h"
+#include <queue>
 
 using namespace std;
 
@@ -61,28 +62,35 @@ long long pulsar(long long valor, string boton){
 	return stoll(to_string(valor) + boton);
 }
 
-void construir_p1(Nodo* n, int profundidad){
-	if(profundidad >= 3){
-		return;
-	}
-	for(int i = 0; i < (int)this->botones.size(); i++){
-		long long nuevo = pulsar(n->elem, this->botones[i]);
-		if(nuevo < 0){
-			continue;
-		}
-		if(nuevo > 9999){
-			nuevo = n->elem;
-		}
-		try{
-			this->vistos_p1->insert(nuevo);
-			this->suma_parte1 = this->suma_parte1 + nuevo;
-		}catch(const runtime_error&){
+void construir_p1(){
+	queue<pair<long long, int>> cola;
+	cola.push({0, 0});
 
+	while(!cola.empty()){
+		long long actual = cola.front().first;
+		int prof = cola.front().second;
+		cola.pop();
+
+		if(prof >= 3){
 			continue;
 		}
-		Nodo* hijo = new Nodo(nuevo);
-		construir_p1(hijo, profundidad + 1);
-		delete_cascade(hijo);
+
+		for(int i = 0; i < (int)this->botones.size(); i++){
+			long long nuevo = pulsar(actual, this->botones[i]);
+			if(nuevo < 0){
+				continue;
+			}
+			if(nuevo > 9999){
+				nuevo = actual;
+			}
+			try{
+				this->vistos_p1->insert(nuevo);
+				this->suma_parte1 = this->suma_parte1 + nuevo;
+			}catch(const runtime_error&){
+				continue;
+			}
+			cola.push({nuevo, prof + 1});
+		}
 	}
 }
 
@@ -163,7 +171,7 @@ void construir(Nodo* n){
 
 	this->vistos->insert(0);
 	this->vistos_p1->insert(0);
-	construir_p1(this->root, 0);
+	construir_p1();
 	construir(this->root);
 }
 
